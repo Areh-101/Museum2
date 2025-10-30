@@ -19,9 +19,8 @@
       <button onclick="alert('Login is disabled in the classroom demo.')">Login</button>
     </nav>
 
-    <div class="subnav subnav-vertical" role="tablist" aria-label="Collections categories">
-      <button id="tab-arch" role="tab" aria-selected="true" onclick="showSection('archaeology')">Archeology</button>
-      <button id="tab-anth" role="tab" aria-selected="false" onclick="showSection('anthropology')">Anthropology</button>
+    <div class="subnav" aria-label="Collections categories">
+      <button id="tab-arch" onclick="showSection('archaeology')">Archaeology</button>
     </div>
   </header>
 
@@ -41,7 +40,10 @@
       <!-- artifact cards -->
       <article class="artifact-card">
         <figure class="artifact-hero">
-          <img class="artifact-image" src="../images/collections/apartheid_dompas.jpeg" alt="Light-brown apartheid passbook, the internal identity booklet" />
+          <img class="artifact-image" 
+               src="../images/collections/apartheid_dompas.jpeg" 
+               alt="Light-brown apartheid passbook, the internal identity booklet" 
+               data-modal-target="modal-text-dompas">
         </figure>
 
         <div class="artifact-info">
@@ -68,10 +70,27 @@
           </div>
         </div>
       </article>
+      <!-- Hidden Modal Content for Apartheid Passbook (Dompas) -->
+       <div class="modal-text" id="modal-text-dompas" hidden>
+        <h2>Apartheid Passbook (Dompas)</h2>
+        <p>
+          This passbook, commonly known as the <em>Dompas</em>, was a document similar to an internal passport, containing details of the bearer
+          such as their photograph, home and work address, how long the bearer had been employed, name of the employer, as well as other identification information.
+          It was one of the most visible and oppressive tools of apartheidrule. Introduced under pass laws, it required Black South Africans to carry identification papers at all times.
+        </p>
+        <p>
+          The Dompas restricted movement, dictated employment and criminalized basic freedoms. It documented permission requested and denied or granted
+          to be in a certain region and the reason for seeking such permission. It had a devastating impact on black Africans.
+          The system created a constant fear of arrest, and black South Africans were often subjected to harrassment, detention and torture by the authorities.
+        </p>
+       </div>
 
       <article class="artifact-card">
         <figure class="artifact-hero">
-          <img class="artifact-image" src="../images/collections/Police_baton.jpeg" alt="Hardwood police baton photographed on an archive table" />
+          <img class="artifact-image open-modal" 
+          src="../images/collections/Police_baton.jpeg"
+          alt="Hardwood police baton photographed on an archive table"
+          data-modal-target="modal-text-baton">
         </figure>
         <div class="artifact-info">
           <h3>Police Baton</h3>
@@ -88,6 +107,21 @@
           </div>
         </div>
       </article>
+      <!-- Hidden Modal Content for Police Baton -->
+       <div class="modal-text" id="modal-text-baton" hidden>
+        <h2>Apartheid Police Baton</h2>
+        <p>
+          This wooden baton, standard issue for South African Police during the apartheid years, served as both weapon and a symbol of state control.
+          Often carried during raids, demonstrations and routine passbook inspections, it represented the constant threat of violence that maintained racial segregation.
+          It was used to inflict beatings as means of punishment. It was viewed as a symbol of police brutality.
+        </p>
+        <p>
+          The baton's simplicity-smooth wood, worn handle, polished by repeated use, shows its function as an instrument of fear.
+          In historical photographs, it is often seen raised above unarmed protestors or held at attention beside uniformed officers enforcing unjust laws.
+          Today, it stands not as a tool of authority, but as an artifact of remebrance reminding the viewers of the everyday tools that sustained
+          systemic oppression and the courage of those who resisted it.
+        </p>
+       </div>
 
       <article class="artifact-card">
         <figure class="artifact-hero">
@@ -107,15 +141,28 @@
           </div>
         </div>
       </article>
-    </section>
+        <!-- Hidden Modal Content for Protest Armband -->
+       <div class="modal-text" id="modal-text-armband" hidden>
+        <h2>Student Protest Armband</h2>
+        <p>
+          This black cloth armband was worn by student demonstrators to symbolize unity, grief and defiance during apartheid-era protests.
+          The activism started around the 1970s with the earliest large-scale protest in 1979.
+          Simple hand-sewn, it communicated silent resistance when voices were suppressed and gatherings were violently dispersed.
+        </p>
+        <p>
+          Worn on school grounds, in university halls and at public marches, it became an emblem of youth solidarity against state oppression.
+          The color black represented both mourning for lost lives and the strength of a generation refusing to accept injustice.
+          Today, this humble band stands as a testament to the courage of young South Africans who transformed mourning into movement.
+        </p>
+        </div>
+        </section>
 
-    <!-- Anthropology Section -->
-    <section id="anthropology" class="collection-section" style="display: none;">
-        <h2>Anthropology Artifacts</h2>
-        <!-- artifact cards -->
       <article class="artifact-card">
         <figure class="artifact-hero">
-          <img class="artifact-image" src="../images/collections/student-armband.jpeg" alt="Black cloth protest armband on aged paper background" />
+          <img class="artifact-image" 
+               src="../images/collections/student-armband.jpg"
+               alt="Black cloth protest armband on aged paper background" 
+               data-modal-target="modal-text-armband" >
         </figure>
         <div class="artifact-info">
           <h3>Student Protest Armband</h3>
@@ -179,6 +226,13 @@
 
       </p>
     </section>
+  <!-- MODAL SHELL (Add this once at the bottom of the page) -->
+   <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close-modal" aria-label="Close modal">x</button>
+      <div id="modal-body"></div>
+    </div>
+   </div>
   </main>
 
   <footer class="grading-footer">
