@@ -79,6 +79,16 @@
       padding: 18px;
       border-radius: 8px;
     }
+
+    .qty-badge {
+      display: inline-block;
+      margin-left: 6px;
+      background: #2E5AAC;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
   </style>
 </head>
 
@@ -86,7 +96,7 @@
 
   <!-- ✅ Your dark museum nav is intact -->
   <header class="site-header">
-      <h1>Museum of Cultural Memory</h1>
+      <h1>Museum of Apartheid</h1>
       <nav class="main-nav">
         <button onclick="location.href='../index.html'">Home</button>
         <button onclick="location.href='staff.html'">Staff</button>
@@ -105,29 +115,52 @@
     <div class="souvenir-item" data-id="item001">
       <img src="../images/shop/armband.jpeg" alt="Freedom Resistance Armband" onclick="openModal(this)">
       <h3>Freedom Resistance Armband</h3>
-      <p>$12.99</p>
-      <button onclick="addToCart('item001')">Add to Cart</button>
+      <p>$12.99 <span class="qty-badge"></span></p>
+      <button 
+        onclick="addToCart(this)" 
+        data-id="item001" 
+        data-name="Freedom Resistance Armband" 
+        data-price="12.99" data-image="../images/shop/armband.jpeg"
+      >Add to Cart</button>
     </div>
 
     <div class="souvenir-item" data-id="item002">
       <img src="../images/shop/keychain.jpeg" alt="Dompas Keychain" onclick="openModal(this)">
       <h3>Dompas Identity Keychain</h3>
-      <p>$9.99</p>
-      <button onclick="addToCart('item002')">Add to Cart</button>
+      <p>$9.99 <span class="qty-badge"></span></p>
+      <button 
+        onclick="addToCart(this)" 
+        data-id="item002" 
+        data-name="Dompas Identity Keychain" 
+        data-price="9.99" 
+        data-image="../images/shop/keychain.jpeg"
+        >Add to Cart</button>
     </div>
 
     <div class="souvenir-item" data-id="item003">
       <img src="../images/shop/amandla-pin.jpeg" alt="Unity Amandla Pin" onclick="openModal(this)">
       <h3>Unity Pin — AMANDLA!</h3>
-      <p>$7.49</p>
-      <button onclick="addToCart('item003')">Add to Cart</button>
+      <p>$7.49 <span class="qty-badge"></span></p>
+      <button 
+        onclick="addToCart(this)" 
+        data-id="item003" 
+        data-name="Unity Pin - AMANDLA"
+         data-price="7.49" 
+         data-image="../images/shop/amandla-pin.jpeg"
+         >Add to Cart</button>
     </div>
 
     <div class="souvenir-item" data-id="item004">
       <img src="../images/shop/postcard.jpeg" alt="Freedom Postcard" onclick="openModal(this)">
       <h3>The Road to Freedom Postcard</h3>
-      <p>$3.99</p>
-      <button onclick="addToCart('item004')">Add to Cart</button>
+      <p>$3.99 <span class="qty-badge"></span></p>
+      <button 
+        onclick="addToCart(this)" 
+        data-id="item004" 
+        data name="The Road to Freedom Postcard" 
+        data-price="3.99" 
+        data-image="..images/shop/postcard.jpeg"
+        >Add to Cart</button>
     </div>
 
   </main>
@@ -141,8 +174,50 @@
   </div>
 
   <script>
-    function addToCart(item) {
-      alert(item + " added — Cart coming soon!");
+    //this key links the shop to the cart
+
+    const CART_KEY = 'museumCartV1';
+    
+
+// This function reads the Cart information and write it to JSON  
+    function readCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function writeCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+ 
+/*This function is called by the addToCart button the first part reads the dataset contined in the buttons and asssigns the values to variables */
+
+    function addToCart(btn) {
+      const id = btn.dataset.id;
+      const name = btn.dataset.name;
+      const unitPrice = Number(btn.dataset.price);
+      const image = btn.dataset.image;
+
+/* This part puts all of the individual items and puts them into an object called cart and writes it to LocalStorage   */
+
+      let cart = readCart();
+      const idx = cart.findIndex(it => it.id === id);
+      if (idx >= 0) {
+        cart[idx].qty += 1;
+      } else {
+        cart.push({ id, name, unitPrice, qty: 1, image });
+      }
+      writeCart(cart);
+
+      // Update the item card's qty badge
+
+      const card = btn.closest('.souvenir-item');
+      if (card) {
+        const badge = card.querySelector('.qty-badge');
+        if (badge) {
+          const item = cart.find(it => it.id === id);
+          badge.textContent = item ? `Qty: ${item.qty}` : '';
+        }
+      }
     }
 
     function openModal(img) {

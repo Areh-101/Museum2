@@ -77,3 +77,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeModal();
   });
 });
+
+// 🛒 Add to Cart Button Functionality
+document.querySelectorAll(".add-to-cart").forEach(button => {
+  button.addEventListener("click", event => {
+    event.preventDefault(); // prevents accidental form submissions
+    const productName = button.closest(".shop-item").querySelector("h3").textContent;
+    alert(`🛍️ ${productName} added to your cart!`);
+  });
+});

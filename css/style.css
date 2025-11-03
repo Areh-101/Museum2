@@ -204,3 +204,55 @@ main img {
   font-size: 1.5em;
   cursor: pointer;
 }
+
+.main-nav button {
+  background: none;
+  border: none;
+  font-family: "Cinzel", serif;
+  font-size: 1rem;
+  color: #4b3820;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: color 0.3s, text-decoration 0.3s;
+}
+
+.main-nav button:hover {
+  color: #a5792f;
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #3a2614;
+  border-top: 1px solid #c7a04a;
+  background: #f8f1dc;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-content {
+  background: #f8f1dc;
+  color: #2b1b10;
+  font-family: "Georgia", serif;
+  line-height: 1.6;
+}
+
+button.add-to-cart {
+  background-color: #c7a04a;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button.add-to-cart:hover {
+  background-color: #a5792f;
+}
+
